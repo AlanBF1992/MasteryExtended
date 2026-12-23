@@ -16,7 +16,7 @@ namespace MasteryExtended
             /// <returns>Returns null if no field member found.</returns>
             public object? GetInstanceField(string fieldName)
             {
-                var memberInfo = instance!.GetType().GetField(fieldName, bindingAttributes);
+                var memberInfo = instance.GetType().GetField(fieldName, bindingAttributes);
                 return memberInfo?.GetValue(instance);
             }
 
@@ -26,7 +26,7 @@ namespace MasteryExtended
             /// <param name="value">The value you wish to set the field to.</param>
             public void SetInstanceField<TMember>(string fieldName, TMember value)
             {
-                var memberInfo = instance!.GetType().GetField(fieldName, bindingAttributes);
+                var memberInfo = instance.GetType().GetField(fieldName, bindingAttributes);
                 memberInfo?.SetValue(instance, value);
             }
 
@@ -37,7 +37,7 @@ namespace MasteryExtended
             {
                 try
                 {
-                    var method = instance!.GetType().GetMethod(functionName, bindingAttributes);
+                    var method = instance.GetType().GetMethod(functionName, bindingAttributes);
                     if (method == null) return default;
                     return method.Invoke(instance, arguments);
                 }

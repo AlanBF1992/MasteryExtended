@@ -61,14 +61,20 @@ namespace MasteryExtended
 
             Harmony harmony = new(ModManifest.UniqueID);
 
-            IEnumerable<string> incompatibleMods = IncompatibleMods.Where(helper.ModRegistry.IsLoaded);
-
-            foreach (string mod in incompatibleMods)
+            if (Config.DoIWantModSupport)
             {
-                LogMonitor.Log($"Incompatible Mod Detected: {mod}. Mastery Extended will not load.", LogLevel.Error);
-            }
+                IEnumerable<string> incompatibleMods = IncompatibleMods.Where(helper.ModRegistry.IsLoaded);
 
-            if (incompatibleMods.Any()) return;
+                foreach (string mod in incompatibleMods)
+                {
+                    LogMonitor.Log($"Incompatible Mod Detected: {mod}. Mastery Extended will not load.", LogLevel.Error);
+                }
+
+                if (incompatibleMods.Any()) return;
+            } else
+            {
+                LogMonitor.Log("This user doesn't want mod support", LogLevel.Warn);
+            }
 
             // Vanilla Patches
             VanillaLoader.Loader(helper, harmony);
